@@ -34,6 +34,9 @@ func recordError(string, error) {}
 //
 // POST /catalogs
 func (s *Server) handleCreateCatalogRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/catalogs"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	ctx := r.Context()
@@ -99,8 +102,9 @@ func (s *Server) handleCreateCatalogRequest(args [0]string, argsEscaped bool, w 
 			OperationContext: opErrContext,
 			Err:              err,
 		}
-		defer recordError("DecodeRequest", err)
-		s.cfg.ErrorHandler(ctx, w, r, err)
+		if encodeErr := encodeErrorResponse(s.h.NewError(ctx, err), w); encodeErr != nil {
+			defer recordError("DecodeRequest", err)
+		}
 		return
 	}
 	defer func() {
@@ -119,6 +123,7 @@ func (s *Server) handleCreateCatalogRequest(args [0]string, argsEscaped bool, w 
 			Body:             request,
 			RawBody:          rawBody,
 			Params:           middleware.Parameters{},
+			ParamsStruct:     nil,
 			Raw:              r,
 		}
 
@@ -175,6 +180,9 @@ func (s *Server) handleCreateCatalogRequest(args [0]string, argsEscaped bool, w 
 //
 // POST /catalogs/{catalog_name}/items/{item_id}
 func (s *Server) handleCreateCatalogItemRequest(args [2]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/catalogs/{catalog_name}/items/{item_id}"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	ctx := r.Context()
@@ -238,8 +246,9 @@ func (s *Server) handleCreateCatalogItemRequest(args [2]string, argsEscaped bool
 			OperationContext: opErrContext,
 			Err:              err,
 		}
-		defer recordError("DecodeParams", err)
-		s.cfg.ErrorHandler(ctx, w, r, err)
+		if encodeErr := encodeErrorResponse(s.h.NewError(ctx, err), w); encodeErr != nil {
+			defer recordError("DecodeParams", err)
+		}
 		return
 	}
 
@@ -250,8 +259,9 @@ func (s *Server) handleCreateCatalogItemRequest(args [2]string, argsEscaped bool
 			OperationContext: opErrContext,
 			Err:              err,
 		}
-		defer recordError("DecodeRequest", err)
-		s.cfg.ErrorHandler(ctx, w, r, err)
+		if encodeErr := encodeErrorResponse(s.h.NewError(ctx, err), w); encodeErr != nil {
+			defer recordError("DecodeRequest", err)
+		}
 		return
 	}
 	defer func() {
@@ -279,7 +289,8 @@ func (s *Server) handleCreateCatalogItemRequest(args [2]string, argsEscaped bool
 					In:   "path",
 				}: params.ItemID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -335,6 +346,9 @@ func (s *Server) handleCreateCatalogItemRequest(args [2]string, argsEscaped bool
 //
 // POST /content_blocks/create
 func (s *Server) handleCreateContentBlockRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/content_blocks/create"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	ctx := r.Context()
@@ -400,8 +414,9 @@ func (s *Server) handleCreateContentBlockRequest(args [0]string, argsEscaped boo
 			OperationContext: opErrContext,
 			Err:              err,
 		}
-		defer recordError("DecodeRequest", err)
-		s.cfg.ErrorHandler(ctx, w, r, err)
+		if encodeErr := encodeErrorResponse(s.h.NewError(ctx, err), w); encodeErr != nil {
+			defer recordError("DecodeRequest", err)
+		}
 		return
 	}
 	defer func() {
@@ -420,6 +435,7 @@ func (s *Server) handleCreateContentBlockRequest(args [0]string, argsEscaped boo
 			Body:             request,
 			RawBody:          rawBody,
 			Params:           middleware.Parameters{},
+			ParamsStruct:     nil,
 			Raw:              r,
 		}
 
@@ -476,6 +492,9 @@ func (s *Server) handleCreateContentBlockRequest(args [0]string, argsEscaped boo
 //
 // POST /templates/email/create
 func (s *Server) handleCreateEmailTemplateRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/templates/email/create"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	ctx := r.Context()
@@ -541,8 +560,9 @@ func (s *Server) handleCreateEmailTemplateRequest(args [0]string, argsEscaped bo
 			OperationContext: opErrContext,
 			Err:              err,
 		}
-		defer recordError("DecodeRequest", err)
-		s.cfg.ErrorHandler(ctx, w, r, err)
+		if encodeErr := encodeErrorResponse(s.h.NewError(ctx, err), w); encodeErr != nil {
+			defer recordError("DecodeRequest", err)
+		}
 		return
 	}
 	defer func() {
@@ -561,6 +581,7 @@ func (s *Server) handleCreateEmailTemplateRequest(args [0]string, argsEscaped bo
 			Body:             request,
 			RawBody:          rawBody,
 			Params:           middleware.Parameters{},
+			ParamsStruct:     nil,
 			Raw:              r,
 		}
 
@@ -617,6 +638,9 @@ func (s *Server) handleCreateEmailTemplateRequest(args [0]string, argsEscaped bo
 //
 // POST /app_group/sdk_authentication/create
 func (s *Server) handleCreateSDKAuthenticationKeyRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/app_group/sdk_authentication/create"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	ctx := r.Context()
@@ -682,8 +706,9 @@ func (s *Server) handleCreateSDKAuthenticationKeyRequest(args [0]string, argsEsc
 			OperationContext: opErrContext,
 			Err:              err,
 		}
-		defer recordError("DecodeRequest", err)
-		s.cfg.ErrorHandler(ctx, w, r, err)
+		if encodeErr := encodeErrorResponse(s.h.NewError(ctx, err), w); encodeErr != nil {
+			defer recordError("DecodeRequest", err)
+		}
 		return
 	}
 	defer func() {
@@ -702,6 +727,7 @@ func (s *Server) handleCreateSDKAuthenticationKeyRequest(args [0]string, argsEsc
 			Body:             request,
 			RawBody:          rawBody,
 			Params:           middleware.Parameters{},
+			ParamsStruct:     nil,
 			Raw:              r,
 		}
 
@@ -758,6 +784,9 @@ func (s *Server) handleCreateSDKAuthenticationKeyRequest(args [0]string, argsEsc
 //
 // DELETE /catalogs/{catalog_name}
 func (s *Server) handleDeleteCatalogRequest(args [1]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/catalogs/{catalog_name}"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	ctx := r.Context()
@@ -821,8 +850,9 @@ func (s *Server) handleDeleteCatalogRequest(args [1]string, argsEscaped bool, w 
 			OperationContext: opErrContext,
 			Err:              err,
 		}
-		defer recordError("DecodeParams", err)
-		s.cfg.ErrorHandler(ctx, w, r, err)
+		if encodeErr := encodeErrorResponse(s.h.NewError(ctx, err), w); encodeErr != nil {
+			defer recordError("DecodeParams", err)
+		}
 		return
 	}
 
@@ -843,7 +873,8 @@ func (s *Server) handleDeleteCatalogRequest(args [1]string, argsEscaped bool, w 
 					In:   "path",
 				}: params.CatalogName,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -899,6 +930,9 @@ func (s *Server) handleDeleteCatalogRequest(args [1]string, argsEscaped bool, w 
 //
 // DELETE /catalogs/{catalog_name}/items/{item_id}
 func (s *Server) handleDeleteCatalogItemRequest(args [2]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/catalogs/{catalog_name}/items/{item_id}"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	ctx := r.Context()
@@ -962,8 +996,9 @@ func (s *Server) handleDeleteCatalogItemRequest(args [2]string, argsEscaped bool
 			OperationContext: opErrContext,
 			Err:              err,
 		}
-		defer recordError("DecodeParams", err)
-		s.cfg.ErrorHandler(ctx, w, r, err)
+		if encodeErr := encodeErrorResponse(s.h.NewError(ctx, err), w); encodeErr != nil {
+			defer recordError("DecodeParams", err)
+		}
 		return
 	}
 
@@ -988,7 +1023,8 @@ func (s *Server) handleDeleteCatalogItemRequest(args [2]string, argsEscaped bool
 					In:   "path",
 				}: params.ItemID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -1044,6 +1080,9 @@ func (s *Server) handleDeleteCatalogItemRequest(args [2]string, argsEscaped bool
 //
 // DELETE /app_group/sdk_authentication/delete
 func (s *Server) handleDeleteSDKAuthenticationKeyRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/app_group/sdk_authentication/delete"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	ctx := r.Context()
@@ -1109,8 +1148,9 @@ func (s *Server) handleDeleteSDKAuthenticationKeyRequest(args [0]string, argsEsc
 			OperationContext: opErrContext,
 			Err:              err,
 		}
-		defer recordError("DecodeRequest", err)
-		s.cfg.ErrorHandler(ctx, w, r, err)
+		if encodeErr := encodeErrorResponse(s.h.NewError(ctx, err), w); encodeErr != nil {
+			defer recordError("DecodeRequest", err)
+		}
 		return
 	}
 	defer func() {
@@ -1129,6 +1169,7 @@ func (s *Server) handleDeleteSDKAuthenticationKeyRequest(args [0]string, argsEsc
 			Body:             request,
 			RawBody:          rawBody,
 			Params:           middleware.Parameters{},
+			ParamsStruct:     nil,
 			Raw:              r,
 		}
 
@@ -1185,6 +1226,9 @@ func (s *Server) handleDeleteSDKAuthenticationKeyRequest(args [0]string, argsEsc
 //
 // GET /catalogs/{catalog_name}/items/{item_id}
 func (s *Server) handleGetCatalogItemRequest(args [2]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/catalogs/{catalog_name}/items/{item_id}"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	ctx := r.Context()
@@ -1248,8 +1292,9 @@ func (s *Server) handleGetCatalogItemRequest(args [2]string, argsEscaped bool, w
 			OperationContext: opErrContext,
 			Err:              err,
 		}
-		defer recordError("DecodeParams", err)
-		s.cfg.ErrorHandler(ctx, w, r, err)
+		if encodeErr := encodeErrorResponse(s.h.NewError(ctx, err), w); encodeErr != nil {
+			defer recordError("DecodeParams", err)
+		}
 		return
 	}
 
@@ -1274,7 +1319,8 @@ func (s *Server) handleGetCatalogItemRequest(args [2]string, argsEscaped bool, w
 					In:   "path",
 				}: params.ItemID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -1330,6 +1376,9 @@ func (s *Server) handleGetCatalogItemRequest(args [2]string, argsEscaped bool, w
 //
 // GET /content_blocks/info
 func (s *Server) handleGetContentBlockInfoRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/content_blocks/info"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	ctx := r.Context()
@@ -1393,8 +1442,9 @@ func (s *Server) handleGetContentBlockInfoRequest(args [0]string, argsEscaped bo
 			OperationContext: opErrContext,
 			Err:              err,
 		}
-		defer recordError("DecodeParams", err)
-		s.cfg.ErrorHandler(ctx, w, r, err)
+		if encodeErr := encodeErrorResponse(s.h.NewError(ctx, err), w); encodeErr != nil {
+			defer recordError("DecodeParams", err)
+		}
 		return
 	}
 
@@ -1419,7 +1469,8 @@ func (s *Server) handleGetContentBlockInfoRequest(args [0]string, argsEscaped bo
 					In:   "query",
 				}: params.IncludeInclusionData,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -1475,6 +1526,9 @@ func (s *Server) handleGetContentBlockInfoRequest(args [0]string, argsEscaped bo
 //
 // GET /templates/email/info
 func (s *Server) handleGetEmailTemplateInfoRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/templates/email/info"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	ctx := r.Context()
@@ -1538,8 +1592,9 @@ func (s *Server) handleGetEmailTemplateInfoRequest(args [0]string, argsEscaped b
 			OperationContext: opErrContext,
 			Err:              err,
 		}
-		defer recordError("DecodeParams", err)
-		s.cfg.ErrorHandler(ctx, w, r, err)
+		if encodeErr := encodeErrorResponse(s.h.NewError(ctx, err), w); encodeErr != nil {
+			defer recordError("DecodeParams", err)
+		}
 		return
 	}
 
@@ -1560,7 +1615,8 @@ func (s *Server) handleGetEmailTemplateInfoRequest(args [0]string, argsEscaped b
 					In:   "query",
 				}: params.EmailTemplateID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -1616,6 +1672,9 @@ func (s *Server) handleGetEmailTemplateInfoRequest(args [0]string, argsEscaped b
 //
 // GET /catalogs/{catalog_name}/items
 func (s *Server) handleListCatalogItemsRequest(args [1]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/catalogs/{catalog_name}/items"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	ctx := r.Context()
@@ -1679,8 +1738,9 @@ func (s *Server) handleListCatalogItemsRequest(args [1]string, argsEscaped bool,
 			OperationContext: opErrContext,
 			Err:              err,
 		}
-		defer recordError("DecodeParams", err)
-		s.cfg.ErrorHandler(ctx, w, r, err)
+		if encodeErr := encodeErrorResponse(s.h.NewError(ctx, err), w); encodeErr != nil {
+			defer recordError("DecodeParams", err)
+		}
 		return
 	}
 
@@ -1705,7 +1765,8 @@ func (s *Server) handleListCatalogItemsRequest(args [1]string, argsEscaped bool,
 					In:   "query",
 				}: params.Cursor,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -1761,6 +1822,9 @@ func (s *Server) handleListCatalogItemsRequest(args [1]string, argsEscaped bool,
 //
 // GET /catalogs
 func (s *Server) handleListCatalogsRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/catalogs"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	ctx := r.Context()
@@ -1831,6 +1895,7 @@ func (s *Server) handleListCatalogsRequest(args [0]string, argsEscaped bool, w h
 			Body:             nil,
 			RawBody:          rawBody,
 			Params:           middleware.Parameters{},
+			ParamsStruct:     nil,
 			Raw:              r,
 		}
 
@@ -1887,6 +1952,9 @@ func (s *Server) handleListCatalogsRequest(args [0]string, argsEscaped bool, w h
 //
 // GET /content_blocks/list
 func (s *Server) handleListContentBlocksRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/content_blocks/list"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	ctx := r.Context()
@@ -1950,8 +2018,9 @@ func (s *Server) handleListContentBlocksRequest(args [0]string, argsEscaped bool
 			OperationContext: opErrContext,
 			Err:              err,
 		}
-		defer recordError("DecodeParams", err)
-		s.cfg.ErrorHandler(ctx, w, r, err)
+		if encodeErr := encodeErrorResponse(s.h.NewError(ctx, err), w); encodeErr != nil {
+			defer recordError("DecodeParams", err)
+		}
 		return
 	}
 
@@ -1984,7 +2053,8 @@ func (s *Server) handleListContentBlocksRequest(args [0]string, argsEscaped bool
 					In:   "query",
 				}: params.Offset,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -2040,6 +2110,9 @@ func (s *Server) handleListContentBlocksRequest(args [0]string, argsEscaped bool
 //
 // GET /templates/email/list
 func (s *Server) handleListEmailTemplatesRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/templates/email/list"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	ctx := r.Context()
@@ -2103,8 +2176,9 @@ func (s *Server) handleListEmailTemplatesRequest(args [0]string, argsEscaped boo
 			OperationContext: opErrContext,
 			Err:              err,
 		}
-		defer recordError("DecodeParams", err)
-		s.cfg.ErrorHandler(ctx, w, r, err)
+		if encodeErr := encodeErrorResponse(s.h.NewError(ctx, err), w); encodeErr != nil {
+			defer recordError("DecodeParams", err)
+		}
 		return
 	}
 
@@ -2137,7 +2211,8 @@ func (s *Server) handleListEmailTemplatesRequest(args [0]string, argsEscaped boo
 					In:   "query",
 				}: params.Offset,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -2193,6 +2268,9 @@ func (s *Server) handleListEmailTemplatesRequest(args [0]string, argsEscaped boo
 //
 // GET /app_group/sdk_authentication/keys
 func (s *Server) handleListSDKAuthenticationKeysRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/app_group/sdk_authentication/keys"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	ctx := r.Context()
@@ -2256,8 +2334,9 @@ func (s *Server) handleListSDKAuthenticationKeysRequest(args [0]string, argsEsca
 			OperationContext: opErrContext,
 			Err:              err,
 		}
-		defer recordError("DecodeParams", err)
-		s.cfg.ErrorHandler(ctx, w, r, err)
+		if encodeErr := encodeErrorResponse(s.h.NewError(ctx, err), w); encodeErr != nil {
+			defer recordError("DecodeParams", err)
+		}
 		return
 	}
 
@@ -2278,7 +2357,8 @@ func (s *Server) handleListSDKAuthenticationKeysRequest(args [0]string, argsEsca
 					In:   "query",
 				}: params.AppID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -2334,6 +2414,9 @@ func (s *Server) handleListSDKAuthenticationKeysRequest(args [0]string, argsEsca
 //
 // PUT /catalogs/{catalog_name}/items/{item_id}
 func (s *Server) handleReplaceCatalogItemRequest(args [2]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/catalogs/{catalog_name}/items/{item_id}"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	ctx := r.Context()
@@ -2397,8 +2480,9 @@ func (s *Server) handleReplaceCatalogItemRequest(args [2]string, argsEscaped boo
 			OperationContext: opErrContext,
 			Err:              err,
 		}
-		defer recordError("DecodeParams", err)
-		s.cfg.ErrorHandler(ctx, w, r, err)
+		if encodeErr := encodeErrorResponse(s.h.NewError(ctx, err), w); encodeErr != nil {
+			defer recordError("DecodeParams", err)
+		}
 		return
 	}
 
@@ -2409,8 +2493,9 @@ func (s *Server) handleReplaceCatalogItemRequest(args [2]string, argsEscaped boo
 			OperationContext: opErrContext,
 			Err:              err,
 		}
-		defer recordError("DecodeRequest", err)
-		s.cfg.ErrorHandler(ctx, w, r, err)
+		if encodeErr := encodeErrorResponse(s.h.NewError(ctx, err), w); encodeErr != nil {
+			defer recordError("DecodeRequest", err)
+		}
 		return
 	}
 	defer func() {
@@ -2438,7 +2523,8 @@ func (s *Server) handleReplaceCatalogItemRequest(args [2]string, argsEscaped boo
 					In:   "path",
 				}: params.ItemID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -2494,6 +2580,9 @@ func (s *Server) handleReplaceCatalogItemRequest(args [2]string, argsEscaped boo
 //
 // PUT /app_group/sdk_authentication/primary
 func (s *Server) handleSetPrimarySDKAuthenticationKeyRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/app_group/sdk_authentication/primary"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	ctx := r.Context()
@@ -2559,8 +2648,9 @@ func (s *Server) handleSetPrimarySDKAuthenticationKeyRequest(args [0]string, arg
 			OperationContext: opErrContext,
 			Err:              err,
 		}
-		defer recordError("DecodeRequest", err)
-		s.cfg.ErrorHandler(ctx, w, r, err)
+		if encodeErr := encodeErrorResponse(s.h.NewError(ctx, err), w); encodeErr != nil {
+			defer recordError("DecodeRequest", err)
+		}
 		return
 	}
 	defer func() {
@@ -2579,6 +2669,7 @@ func (s *Server) handleSetPrimarySDKAuthenticationKeyRequest(args [0]string, arg
 			Body:             request,
 			RawBody:          rawBody,
 			Params:           middleware.Parameters{},
+			ParamsStruct:     nil,
 			Raw:              r,
 		}
 
@@ -2635,6 +2726,9 @@ func (s *Server) handleSetPrimarySDKAuthenticationKeyRequest(args [0]string, arg
 //
 // POST /content_blocks/update
 func (s *Server) handleUpdateContentBlockRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/content_blocks/update"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	ctx := r.Context()
@@ -2700,8 +2794,9 @@ func (s *Server) handleUpdateContentBlockRequest(args [0]string, argsEscaped boo
 			OperationContext: opErrContext,
 			Err:              err,
 		}
-		defer recordError("DecodeRequest", err)
-		s.cfg.ErrorHandler(ctx, w, r, err)
+		if encodeErr := encodeErrorResponse(s.h.NewError(ctx, err), w); encodeErr != nil {
+			defer recordError("DecodeRequest", err)
+		}
 		return
 	}
 	defer func() {
@@ -2720,6 +2815,7 @@ func (s *Server) handleUpdateContentBlockRequest(args [0]string, argsEscaped boo
 			Body:             request,
 			RawBody:          rawBody,
 			Params:           middleware.Parameters{},
+			ParamsStruct:     nil,
 			Raw:              r,
 		}
 
@@ -2776,6 +2872,9 @@ func (s *Server) handleUpdateContentBlockRequest(args [0]string, argsEscaped boo
 //
 // POST /templates/email/update
 func (s *Server) handleUpdateEmailTemplateRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/templates/email/update"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	ctx := r.Context()
@@ -2841,8 +2940,9 @@ func (s *Server) handleUpdateEmailTemplateRequest(args [0]string, argsEscaped bo
 			OperationContext: opErrContext,
 			Err:              err,
 		}
-		defer recordError("DecodeRequest", err)
-		s.cfg.ErrorHandler(ctx, w, r, err)
+		if encodeErr := encodeErrorResponse(s.h.NewError(ctx, err), w); encodeErr != nil {
+			defer recordError("DecodeRequest", err)
+		}
 		return
 	}
 	defer func() {
@@ -2861,6 +2961,7 @@ func (s *Server) handleUpdateEmailTemplateRequest(args [0]string, argsEscaped bo
 			Body:             request,
 			RawBody:          rawBody,
 			Params:           middleware.Parameters{},
+			ParamsStruct:     nil,
 			Raw:              r,
 		}
 
