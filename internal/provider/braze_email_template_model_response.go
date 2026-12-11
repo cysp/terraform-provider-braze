@@ -8,9 +8,7 @@ import (
 //revive:disable:unexported-return
 func NewBrazeEmailTemplateModelFromGetEmailTemplateInfoResponse(response brazeclient.GetEmailTemplateInfoResponse) brazeEmailTemplateModel {
 	model := brazeEmailTemplateModel{
-		IDIdentityModel: IDIdentityModel{
-			ID: types.StringValue(response.GetEmailTemplateID()),
-		},
+		ID: types.StringValue(response.GetEmailTemplateID()),
 
 		TemplateName:  types.StringValue(response.GetTemplateName()),
 		Subject:       types.StringPointerValue(response.GetSubject().GetPointer()),
