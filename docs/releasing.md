@@ -28,7 +28,7 @@ the public key registered for this provider in the Terraform Registry.
    GitHub workflow verifies the uploaded release assets; it does not establish
    Registry ingestion or successful installation.
 
-[GoReleaser](../.goreleaser.yml), pinned to v2.18.0 in the workflow, builds the
+[GoReleaser](../.goreleaser.yml), pinned in [`.tool-versions`](../.tool-versions), builds the
 provider archives, signs the checksum file, and uploads the archives, Registry
 manifest, checksums, and signature to the existing release. The workflow verifies
 the checksums and GPG signature, attests all four artifact types, and compares the
