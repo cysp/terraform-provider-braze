@@ -1,6 +1,6 @@
 module github.com/cysp/terraform-provider-braze
 
-go 1.26.11
+go 1.27.5
 
 require (
 	github.com/go-faster/errors v0.8.0
@@ -93,7 +93,7 @@ require (
 	golang.org/x/crypto v0.60.0 // indirect
 	golang.org/x/exp v0.0.0-20261206190424-7640f1e0f9bf // indirect
 	golang.org/x/mod v0.43.0 // indirect
-	golang.org/x/net v0.63.0 // indirect
+	golang.org/x/net v0.64.0 // indirect
 	golang.org/x/sync v0.25.0 // indirect
 	golang.org/x/sys v0.50.0 // indirect
 	golang.org/x/text v0.44.0 // indirect
