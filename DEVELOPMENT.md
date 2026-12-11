@@ -150,5 +150,10 @@ and OpenAPI changes also require regeneration. Inspect remote checks for the
 actual revision before reporting CI success; record skipped or blocked checks
 separately from passing checks.
 
+CI runs the [govulncheck workflow](.github/workflows/govulncheck.yml) on PRs
+and pushes to `main`. To scan a branch or tag on demand, run
+`gh workflow run govulncheck.yml --ref <branch-or-tag>`. For a local scan,
+run the workflow's `go run` command from the repository root.
+
 Release automation is defined by the
 [release workflow](.github/workflows/release.yml) and [.goreleaser.yml](.goreleaser.yml).
