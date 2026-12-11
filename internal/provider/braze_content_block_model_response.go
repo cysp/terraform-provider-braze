@@ -8,9 +8,7 @@ import (
 //revive:disable:unexported-return
 func NewBrazeContentBlockModelFromGetContentBlockInfoResponse(response brazeclient.GetContentBlockInfoResponse) brazeContentBlockModel {
 	model := brazeContentBlockModel{
-		IDIdentityModel: IDIdentityModel{
-			ID: types.StringValue(response.GetContentBlockID()),
-		},
+		ID: types.StringValue(response.GetContentBlockID()),
 
 		Name:        types.StringValue(response.GetName()),
 		Description: types.StringPointerValue(response.GetDescription().GetPointer()),

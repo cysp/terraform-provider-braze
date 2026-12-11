@@ -115,9 +115,7 @@ func TestGeneratedContentBlockClient(t *testing.T) {
 		}))
 
 		actual, err := client.Update(t.Context(), brazeContentBlockModel{
-			IDIdentityModel: IDIdentityModel{
-				ID: types.StringValue("existing-content-block"),
-			},
+			ID:          types.StringValue("existing-content-block"),
 			Name:        types.StringValue("Updated content block"),
 			Description: types.StringValue("updated description"),
 			Content:     types.StringValue("<p>Updated</p>"),
@@ -201,9 +199,7 @@ func TestGeneratedEmailTemplateClient(t *testing.T) {
 		}))
 
 		actual, err := client.Update(t.Context(), brazeEmailTemplateModel{
-			IDIdentityModel: IDIdentityModel{
-				ID: types.StringValue("existing-email-template"),
-			},
+			ID:              types.StringValue("existing-email-template"),
 			TemplateName:    types.StringValue("Updated email template"),
 			Subject:         types.StringValue("Updated subject"),
 			Body:            types.StringValue("<p>Updated</p>"),

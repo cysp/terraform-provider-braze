@@ -71,12 +71,12 @@ func TestCreateRetainsIdentityWhenReadFails(t *testing.T) {
 		},
 		"content block": {
 			NewBrazeContentBlockResource(),
-			brazeContentBlockModel{IDIdentityModel: IDIdentityModel{ID: types.StringUnknown()}, Tags: types.ListNull(types.StringType), Name: types.StringValue("welcome"), Content: types.StringValue("Hello")},
+			brazeContentBlockModel{ID: types.StringUnknown(), Tags: types.ListNull(types.StringType), Name: types.StringValue("welcome"), Content: types.StringValue("Hello")},
 			`{"content_block_id":"created","liquid_tag":"welcome","created_at":"2026-09-06T00:00:00Z","message":"success"}`, "created",
 		},
 		"email template": {
 			NewBrazeEmailTemplateResource(),
-			brazeEmailTemplateModel{IDIdentityModel: IDIdentityModel{ID: types.StringUnknown()}, Tags: types.ListNull(types.StringType), TemplateName: types.StringValue("welcome"), Subject: types.StringValue("Welcome"), Body: types.StringValue("Hello"), ShouldInlineCSS: types.BoolUnknown()},
+			brazeEmailTemplateModel{ID: types.StringUnknown(), Tags: types.ListNull(types.StringType), TemplateName: types.StringValue("welcome"), Subject: types.StringValue("Welcome"), Body: types.StringValue("Hello"), ShouldInlineCSS: types.BoolUnknown()},
 			`{"email_template_id":"created","message":"success"}`, "created",
 		},
 		"catalog item": {
@@ -127,8 +127,8 @@ func TestTemplatePlansExplainGeneratedIDsAndDestroy(t *testing.T) {
 		r     resource.Resource
 		model any
 	}{
-		"content block":  {NewBrazeContentBlockResource(), brazeContentBlockModel{IDIdentityModel: IDIdentityModel{ID: types.StringValue("existing")}, Tags: types.ListNull(types.StringType), Name: types.StringValue("welcome"), Content: types.StringValue("Hello")}},
-		"email template": {NewBrazeEmailTemplateResource(), brazeEmailTemplateModel{IDIdentityModel: IDIdentityModel{ID: types.StringValue("existing")}, Tags: types.ListNull(types.StringType), TemplateName: types.StringValue("welcome"), Subject: types.StringValue("Welcome"), Body: types.StringValue("Hello")}},
+		"content block":  {NewBrazeContentBlockResource(), brazeContentBlockModel{ID: types.StringValue("existing"), Tags: types.ListNull(types.StringType), Name: types.StringValue("welcome"), Content: types.StringValue("Hello")}},
+		"email template": {NewBrazeEmailTemplateResource(), brazeEmailTemplateModel{ID: types.StringValue("existing"), Tags: types.ListNull(types.StringType), TemplateName: types.StringValue("welcome"), Subject: types.StringValue("Welcome"), Body: types.StringValue("Hello")}},
 	} {
 		t.Run(name, func(t *testing.T) {
 			t.Parallel()
@@ -204,8 +204,8 @@ func TestReadRejectsUnexpectedIdentity(t *testing.T) {
 		model any
 		body  string
 	}{
-		"content block":  {NewBrazeContentBlockResource(), brazeContentBlockModel{IDIdentityModel: IDIdentityModel{ID: types.StringValue("expected")}, Tags: types.ListNull(types.StringType), Name: types.StringValue("welcome"), Content: types.StringValue("Hello")}, `{"content_block_id":"other","name":"welcome","content":"Hello"}`},
-		"email template": {NewBrazeEmailTemplateResource(), brazeEmailTemplateModel{IDIdentityModel: IDIdentityModel{ID: types.StringValue("expected")}, Tags: types.ListNull(types.StringType), TemplateName: types.StringValue("welcome"), Subject: types.StringValue("Welcome"), Body: types.StringValue("Hello")}, `{"email_template_id":"other","template_name":"welcome","subject":"Welcome","body":"Hello"}`},
+		"content block":  {NewBrazeContentBlockResource(), brazeContentBlockModel{ID: types.StringValue("expected"), Tags: types.ListNull(types.StringType), Name: types.StringValue("welcome"), Content: types.StringValue("Hello")}, `{"content_block_id":"other","name":"welcome","content":"Hello"}`},
+		"email template": {NewBrazeEmailTemplateResource(), brazeEmailTemplateModel{ID: types.StringValue("expected"), Tags: types.ListNull(types.StringType), TemplateName: types.StringValue("welcome"), Subject: types.StringValue("Welcome"), Body: types.StringValue("Hello")}, `{"email_template_id":"other","template_name":"welcome","subject":"Welcome","body":"Hello"}`},
 		"catalog item":   {NewBrazeCatalogItemResource(), brazeCatalogItemModel{ID: types.StringValue("products/expected"), CatalogName: types.StringValue("products"), ItemID: types.StringValue("expected"), ValuesJSON: jsontypes.NewNormalizedValue(`{}`)}, `{"items":[{"id":"other"}],"message":"success"}`},
 	} {
 		t.Run(name, func(t *testing.T) {
